@@ -1,0 +1,29 @@
+services:
+  bot-api:
+    image: aiogram/telegram-bot-api:latest
+    container_name: telegram-bot-api
+    env_file:
+      - .env
+    volumes:
+      - bot_api_data:/var/lib/telegram-bot-api
+    restart: unless-stopped
+    expose:
+      - "8081"
+
+  app:
+    build: .
+    container_name: telegram-cloud-storage
+    ports:
+      - "5010:5010"
+    env_file:
+      - .env
+    volumes:
+      - telegram_data:/app/data
+      - bot_api_data:/var/lib/telegram-bot-api
+    restart: unless-stopped
+    depends_on:
+      - bot-api
+
+volumes:
+  telegram_data:
+  bot_api_data:

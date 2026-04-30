@@ -1,0 +1,6 @@
+Flask
+pycryptodomex
+requests
+Flask-Login
+werkzeug
+python-dotenv
